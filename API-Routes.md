@@ -226,6 +226,7 @@ Creates a new pin and returns the created pin's information.
       "title": "My New Pin",
       "content_url": "http://example.com/image.jpg",
       "description": "Description of my new pin",
+      "link": "link.com",
       "user_id": 1,
       "board_id": 1
     }
@@ -239,6 +240,7 @@ Creates a new pin and returns the created pin's information.
       "title": "My New Pin",
       "content_url": "http://example.com/image.jpg",
       "description": "Description of my new pin",
+      "link": "link.com",
       "user_id": 1,
       "board_id": 1
     }
@@ -271,6 +273,7 @@ Returns a list of all pins.
         "title": "My New Pin",
         "content_url": "http://example.com/image.jpg",
         "description": "Description of my new pin",
+        "link": "link.com",
         "user_id": 1,
         "board_id": 1
       },
@@ -295,6 +298,7 @@ Returns details of a specific pin by ID.
       "title": "My New Pin",
       "content_url": "http://example.com/image.jpg",
       "description": "Description of my new pin",
+      "link": "link.com",
       "user_id": 1,
       "board_id": 1
     }
@@ -323,6 +327,7 @@ Updates a pin's information and returns the updated pin.
       "title": "Updated Pin Title",
       "content_url": "http://example.com/image.jpg",
       "description": "Updated description"
+      "link": "link.com"
     }
     ```
 * **Successful Response:**
@@ -334,6 +339,7 @@ Updates a pin's information and returns the updated pin.
       "title": "Updated Pin Title",
       "content_url": "http://example.com/image.jpg",
       "description": "Updated description",
+      "link": "link.com",
       "user_id": 1,
       "board_id": 1
     }
