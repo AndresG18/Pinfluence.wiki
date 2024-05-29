@@ -38,98 +38,132 @@
     * I can log out of my account and be redirected to the home page.
       * So that I can easily log out to keep my information secure.
 
-## Businesses 🏪
+## Pins
 
-### View business
+### View Pins
+* As a logged-in user or visitor, I want to see all posted Pins.
+  * Route: `/pins`
+    * Show all posted Pins.
 
-* As a logged-in user or visitor, be able to see all business listings.
-  * Route: `/`
-    * Show all listings.
+### Create Pin
+* As a logged-in user, I want to create new posts.
+  * Route: `/pins/new`
+    * Create a new Pin. Upon creation, redirect to Pin details page at `/pins/:pin_id`.
 
-* As a logged-in user or visitor, be able to see the details of a listing.
-  * Route: `/:bus_id`
-    * Show a listing, including details and reviews.
+### Update Pin
+* As a logged-in user, I want to update my posts.
+  * Route: `/pins/:pin_id/edit`
+    * Update details of a Pin owned by the current user. Upon submission, redirect to updated Pin details page at `/pins/:pin_id`.
 
-* As a logged-in user, be able to see all owned businesses.
-  * Route: `/current`
-    * Show all listings owned by current user.
+### Delete Pin
+* As a logged-in user, I want to delete my posts.
+  * Route: `/pins/:pin_id/delete`
+    * Delete a Pin owned by the current user. Upon deletion, redirect to the user's profile page at `/users/:user_id`.
 
-### Create business
+## Boards
 
-* As a logged-in user, be able to create my own business listing.
-  * Route: `/`
-    * Create/submit new business. Upon submission, redirect to newly created business details page at <route>.
+### View Boards
+* As a logged-in user, I want to see all boards on a user's profile.
+  * Route: `/boards/:user_id`
+    * Show all boards on the user's profile.
 
-### Update business
+### Create Board
+* As a logged-in user, I want to create new boards and add/remove Pins.
+  * Route: `/boards/new`
+    * Create a new Board. Upon creation, redirect to Board details page at `/boards/:board_id`.
 
-* As a logged-in user, be able to edit/update owned business listings.
-  * Route: `/:bus_id`
-    * Update details of a business owned by current user. Upon submission, redirect to updated business details page at <route>.
+### Update Board
+* As a logged-in user, I want to update my boards.
+  * Route: `/boards/:board_id/edit`
+    * Update details of a Board owned by the current user. Upon submission, redirect to updated Board details page at `/boards/:board_id`.
 
-### Delete business
+### Delete Board
+* As a logged-in user, I want to delete my boards.
+  * Route: `/boards/:board_id/delete`
+    * Delete a Board owned by the current user. Upon deletion, redirect to the user's profile page at `/users/:user_id`.
 
-* As a logged-in user, be able to delete owned business listings.
-  * Route: `/:bus_id`
-    * Delete a business owned by current user. Upon deletion, redirect to page listing of all business owned by current user at <route>.
+## Comments
 
-## Reviews ⭐️
+### View Comments
+* As a logged-in user or visitor, I want to see all comments on a pin.
+  * Route: `/pins/:pin_id/comments`
+    * Show all comments on a Pin.
 
-### View reviews
+### Create Comment
+* As a logged-in user, I want to create new comments on a pin.
+  * Route: `/pins/:pin_id/comments/new`
+    * Create and post a comment on a Pin. Upon submission, redirect to Pin details page at `/pins/:pin_id`.
 
-* As a logged-in user or visitor, be able to see all reviews of a business.
-  * Route: `/:bus_id/reviews`
-    * Show all reviews of a listing.
+### Update Comment
+* As a logged-in user, I want to update my comments on a pin.
+  * Route: `/pins/:pin_id/comments/:comment_id/edit`
+    * Update a comment on a Pin owned by the current user. Upon submission, redirect to Pin details page at `/pins/:pin_id`.
 
-### Create review
+### Delete Comment
+* As a logged-in user, I want to delete my comments on a pin.
+  * Route: `/pins/:pin_id/comments/:comment_id/delete`
+    * Delete a comment on a Pin owned by the current user. Upon deletion, redirect to Pin details page at `/pins/:pin_id`.
 
-* As a logged-in user, be able to create/submit a review of a business.
-  * Route: `/:bus_id/reviews`
-    * Create and post a review, including a rating, of a business not owned by current user.
+## LikedPins
 
-### Update review
+### View LikedPins
+* As a logged-in user, I want to see all Pins I liked.
+  * Route: `/favorites`
+    * Show all favorited Pins.
 
-* As a logged-in user, be able to edit/update reviews.
-  * Route: `/:bus_id/reviews`
-    * Update a review and rating posted by current user.
+### Like Pins
+* As a logged-in user, I want to like Pins.
+  * Route: `/pins/:pin_id/like`
+    * like a Pin.
 
-### Delete review
+### Unlike Pin
+* As a logged-in user, I want to like Pins.
+  * Route: `/pins/:pin_id/unlike`
+    * unlike a Pin.
 
-* As a logged-in user, be able to delete reviews.
-  * Route: `/:bus_id/reviews`
-    * Delete a review and rating posted by current user.
+## Bonus: Labels
 
-## Business Images 📸
+### View Labels
+* As a logged-in user, I want to view labels on Pins.
+  * Route: `/pins/:pin_id/labels`
+    * Show labels on a Pin.
 
-### View Images
-* Logged in or visiting users can view images of the specific business that they visit and can also see their preview image when searching for varying businesses.
- * Route: `/:bus_id`
+### Add Label
+* As a logged-in user, I want to add labels to my Pins.
+  * Route: `/pins/:pin_id/labels/new`
+    * Add a label to a Pin.
 
-### Create Images 
-* Logged in users that own the business can create images to be displayed on their business landing page.
-* Utilizing links from their images, they can enter them into the business form page to be added into their landing page.
-* Images will appear at the top of the landing page for users to see right away.
-* If I am not the owner of this business, I will not have any access to editing the business landing page
- * Route: `/:bus_id`
+### Update Label
+* As a logged-in user, I want to update labels on my Pins.
+  * Route: `/pins/:pin_id/labels/:label_id/edit`
+    * Update a label on a Pin.
 
-### Remove Images
-* Logged in users that own the business can remove any images that may seem uncorrelated to the user’s owned business.
-* If I am the owner of the business, I should be able to see a edit business button
-* In doing so, I can see the images that are already uploaded and would just need to delete them. 
-* Once I click done, the images I deleted should be gone on the business landing page
- * Route: `/:bus_id/image_id`
+### Delete Label
+* As a logged-in user, I want to delete labels from my Pins.
+  * Route: `/pins/:pin_id/labels/:label_id/delete`
+    * Delete a label from a Pin.
 
 ## Search/Filter 🔎
 
-### View Results of the Search/Filter
-* Logged in or visiting Users will be able search for specific businesses by name or filter by the average star rating, location, name, or review at the top center of the navigation bar.
-* The search bar will say “Search for businesses here…”
-* In entering the search, I should see a list of businesses or specific business based on what was searched for by name
-* Filtered searches, should see it filtered by location, average star rating, or reviews.
- * Route: `/:bus_id/<pagination/search>`
+### View Search Results
+* As a logged-in or visiting user, I want to search for specific Pins by label.
+  * Route: `/search`
+    * Show search results based on the label.
 
+## Direct Messaging
 
-### Creating Search/Filters
-* When I type in a business name, I should see a result of the business load onto the page
-* When I filter the businesses by location, average star rating, or by reviews, I should see a list of businesses load onto the page.
-* Route: `/:bus_id/<pagination/search>`
+### Send Message
+* As a logged-in user, I want to send direct messages to other users.
+  * Route: `/messages/new`
+    * Create and send a direct message to another user.
+
+### View Message History
+* As a logged-in user, I want to view my message history.
+  * Route: `/messages`
+    * Show all my sent and received messages.
+
+### Delete Message
+* As a logged-in user, I want to delete messages from my message history.
+  * Route: `/messages/:message_id/delete`
+    * Delete a message from my message history.
 
