@@ -1,42 +1,50 @@
 # Features List 📋
 
-Welp, here's a Yelp Clone that allows users to search for and review a variety of businesses. Users will also have the capability to create and update their own businesses, and leave behind reviews and images of the businesses they visited!
+Here's a feature rundown for your Pinterest clone:
 
-## Users/User Authentication🧑‍💻
+## Users/User Authentication 🧑‍💻
 * Users can sign up, log in, and log out.
-* Users can use a demo log in to try the site.
-* Users can't use certain features without logging in (like creating a business and leaving reviews).
-* Logged in users are directed to the home page or users page.
-* Logged out users are directed to the homepage.
+* Users can use a demo log in to explore the site.
+* Certain features require user authentication (e.g., pinning, commenting).
+* Logged-in users are directed to the home page or their profile.
+* Logged-out users are redirected to the homepage.
 
-## Businesses 🏪
-* Users can view all businesses.
-* Users can add their own business.
-* Users can update their business information.
-* Users can delete their business.
+## Pins
+* Users can view all posted Pins.
+* Users can create new posts.
+* Users can update their posts.
+* Users can delete their posts.
 
-## Reviews ⭐️
-* Users can view all reviews on a business, theirs and other users.
-* Users can add a review to a business.
-* Users can update their review on a business.
-* Users can delete their review from a business.
+## Boards
+* Users can view all boards on a user's profile.
+* Users can create new boards and add/remove Pins.
+* Users can update their boards.
+* Users can delete their boards.
+
+## Comments
+* Users can view all comments on a pin.
+* Users can create new comments on a pin.
+* Users can update their comments on a pin.
+* Users can delete their comment from a pin.
+
+## Favorites
+* Users can see all Pins they favorited.
+* Users can favorite Pins.
+* Users can unfavorite Pins.
 
 ## Search/Filter 🔎
-* Users can search by name, review, location, and average rating.
-* Users can view the results of their search.
+* Users can create a search by label.
+* Users can view results of their search.
 
-## Images 📸
-* Users can view all images on an associated business.
-* Users can add an image to their business.
-* Users can remove their images from a business.
+## Direct Messaging
+* Users should be able to send direct messages to each other.
+* Users should be able to view their message history.
+* Users should be able to delete messages.
 
-# Future Features 🔮
-These are some future features that will be implemented...
+## Future Features 🔮
+These are some future enhancements:
 
-## Bonus: Google Maps API 🗺️
-* Users should be able to see business locations on Google Maps.
-
-## Bonus: Friends 👥
-* Users should be able to view their friend's reviews and images.
-* Users should be able to add new friends.
-* Users should be able to remove friends.
+### Bonus: Labels
+* Users can view labels on Pins.
+* Users can add labels to their Pins.
+* Users can update labels on their Pins.
