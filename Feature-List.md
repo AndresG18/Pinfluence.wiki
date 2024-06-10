@@ -9,40 +9,41 @@ Here's a feature rundown for your Pinterest clone:
 * Logged-in users are directed to the home page or their profile.
 * Logged-out users are redirected to the homepage.
 
-## Pins
+## Pins 📌
 * Users can view all posted Pins.
 * Users can create new posts.
 * Users can update their posts.
 * Users can delete their posts.
 
-## Boards
+## Boards 🗂️
 * Users can view all boards on a user's profile.
 * Users can create new boards and add/remove Pins.
 * Users can update their boards.
 * Users can delete their boards.
+* Users can pin to boards (boardpins).
 
-## Comments
+## Comments 💬
 * Users can view all comments on a pin.
 * Users can create new comments on a pin.
 * Users can delete their comment from a pin.
 
-## Likes
-* Users can see all Pins they liked.
-* Users can like Pins.
-* Users can unlike Pins.
+## Saves ❤️
+* Users can see all Pins they saved.
+* Users can save Pins.
+* Users can unsave Pins.
+
+## Follow Feature 👥
+* Users can follow other users.
+* Users can view the list of their followers and followings.
 
 ## Future Features 🔮
 These are some future enhancements:
-## Search/Filter 🔎
+
+### Search/Filter 🔎
 * Users can create a search by label.
 * Users can view results of their search.
 
-## Direct Messaging
+### Direct Messaging 📩
 * Users should be able to send direct messages to each other.
 * Users should be able to view their message history.
 * Users should be able to delete messages.
-
-### Bonus: Labels
-* Users can view labels on Pins.
-* Users can add labels to their Pins.
-* Users can update labels on their Pins.
