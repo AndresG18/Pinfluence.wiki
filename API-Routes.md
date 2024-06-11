@@ -2,18 +2,18 @@
 
 This web app uses the following API routes to dynamically update the page to create a single-page-app-like feel for the user for specific features.
 
-## USER AUTHENTICATION/AUTHORIZATION 👥
+## User Authentication/Authorization 👥
 
 ### All endpoints that require authentication
 
 All endpoints that require a current user to be logged in.
 
-* **Request:** endpoints that require authentication
-* **Error Response:** Require authentication
-  * **Status Code:** 401
-  * **Headers:**
-    * `Content-Type: application/json`
-  * **Body:**
+- **Request:** endpoints that require authentication
+- **Error Response:** Require authentication
+  - **Status Code:** 401
+  - **Headers:**
+    - `Content-Type: application/json`
+  - **Body:**
     ```json
     {
       "message": "Authentication required"
@@ -24,12 +24,12 @@ All endpoints that require a current user to be logged in.
 
 All endpoints that require authentication and the current user does not have the correct role(s) or permission(s).
 
-* **Request:** endpoints that require proper authorization
-* **Error Response:** Require proper authorization
-  * **Status Code:** 403
-  * **Headers:**
-    * `Content-Type: application/json`
-  * **Body:**
+- **Request:** endpoints that require proper authorization
+- **Error Response:** Require proper authorization
+  - **Status Code:** 403
+  - **Headers:**
+    - `Content-Type: application/json`
+  - **Body:**
     ```json
     {
       "message": "Forbidden"
@@ -40,32 +40,32 @@ All endpoints that require authentication and the current user does not have the
 
 Returns the information about the current user that is logged in.
 
-* **Require Authentication:** false
-* **Request:**
-  * **Method:** GET
-  * **URL:** `/api/session`
-  * **Body:** none
-* **Successful Response when there is a logged in user:**
-  * **Status Code:** 200
-  * **Headers:**
-    * `Content-Type: application/json`
-  * **Body:**
+- **Require Authentication:** false
+- **Request:**
+  - **Method:** GET
+  - **URL:** `/api/session`
+  - **Body:** none
+- **Successful Response when there is a logged in user:**
+  - **Status Code:** 200
+  - **Headers:**
+    - `Content-Type: application/json`
+  - **Body:**
     ```json
     {
       "user": {
         "id": 1,
-        "firstName": "John",
-        "lastName": "Smith",
+        "first_name": "John",
+        "last_name": "Smith",
         "email": "john.smith@gmail.com",
         "username": "JohnSmith"
       }
     }
     ```
-* **Successful Response when there is no logged in user:**
-  * **Status Code:** 200
-  * **Headers:**
-    * `Content-Type: application/json`
-  * **Body:**
+- **Successful Response when there is no logged in user:**
+  - **Status Code:** 200
+  - **Headers:**
+    - `Content-Type: application/json`
+  - **Body:**
     ```json
     {
       "user": null
@@ -76,50 +76,50 @@ Returns the information about the current user that is logged in.
 
 Logs in a current user with valid credentials and returns the current user's information.
 
-* **Require Authentication:** false
-* **Request:**
-  * **Method:** POST
-  * **URL:** `/api/session`
-  * **Headers:**
-    * `Content-Type: application/json`
-  * **Body:**
+- **Require Authentication:** false
+- **Request:**
+  - **Method:** POST
+  - **URL:** `/api/session`
+  - **Headers:**
+    - `Content-Type: application/json`
+  - **Body:**
     ```json
     {
       "credential": "john.smith@gmail.com",
       "password": "secret password"
     }
     ```
-* **Successful Response:**
-  * **Status Code:** 200
-  * **Headers:**
-    * `Content-Type: application/json`
-  * **Body:**
+- **Successful Response:**
+  - **Status Code:** 200
+  - **Headers:**
+    - `Content-Type: application/json`
+  - **Body:**
     ```json
     {
       "user": {
         "id": 1,
-        "firstName": "John",
-        "lastName": "Smith",
+        "first_name": "John",
+        "last_name": "Smith",
         "email": "john.smith@gmail.com",
         "username": "JohnSmith"
       }
     }
     ```
-* **Error Response: Invalid credentials**
-  * **Status Code:** 401
-  * **Headers:**
-    * `Content-Type: application/json`
-  * **Body:**
+- **Error Response: Invalid credentials**
+  - **Status Code:** 401
+  - **Headers:**
+    - `Content-Type: application/json`
+  - **Body:**
     ```json
     {
       "message": "Invalid credentials"
     }
     ```
-* **Error Response: Body validation errors**
-  * **Status Code:** 400
-  * **Headers:**
-    * `Content-Type: application/json`
-  * **Body:**
+- **Error Response: Body validation errors**
+  - **Status Code:** 400
+  - **Headers:**
+    - `Content-Type: application/json`
+  - **Body:**
     ```json
     {
       "message": "Bad Request",
@@ -134,43 +134,43 @@ Logs in a current user with valid credentials and returns the current user's inf
 
 Creates a new user, logs them in as the current user, and returns the current user's information.
 
-* **Require Authentication:** false
-* **Request:**
-  * **Method:** POST
-  * **URL:** `/api/users`
-  * **Headers:**
-    * `Content-Type: application/json`
-  * **Body:**
+- **Require Authentication:** false
+- **Request:**
+  - **Method:** POST
+  - **URL:** `/api/users`
+  - **Headers:**
+    - `Content-Type: application/json`
+  - **Body:**
     ```json
     {
-      "firstName": "John",
-      "lastName": "Smith",
+      "first_name": "John",
+      "last_name": "Smith",
       "email": "john.smith@gmail.com",
       "username": "JohnSmith",
       "password": "secret password"
     }
     ```
-* **Successful Response:**
-  * **Status Code:** 200
-  * **Headers:**
-    * `Content-Type: application/json`
-  * **Body:**
+- **Successful Response:**
+  - **Status Code:** 200
+  - **Headers:**
+    - `Content-Type: application/json`
+  - **Body:**
     ```json
     {
       "user": {
         "id": 1,
-        "firstName": "John",
-        "lastName": "Smith",
+        "first_name": "John",
+        "last_name": "Smith",
         "email": "john.smith@gmail.com",
         "username": "JohnSmith"
       }
     }
     ```
-* **Error Response: User already exists with the specified email**
-  * **Status Code:** 500
-  * **Headers:**
-    * `Content-Type: application/json`
-  * **Body:**
+- **Error Response: User already exists with the specified email**
+  - **Status Code:** 500
+  - **Headers:**
+    - `Content-Type: application/json`
+  - **Body:**
     ```json
     {
       "message": "User already exists",
@@ -179,11 +179,11 @@ Creates a new user, logs them in as the current user, and returns the current us
       }
     }
     ```
-* **Error Response: User already exists with the specified username**
-  * **Status Code:** 500
-  * **Headers:**
-    * `Content-Type: application/json`
-  * **Body:**
+- **Error Response: User already exists with the specified username**
+  - **Status Code:** 500
+  - **Headers:**
+    - `Content-Type: application/json`
+  - **Body:**
     ```json
     {
       "message": "User already exists",
@@ -192,35 +192,35 @@ Creates a new user, logs them in as the current user, and returns the current us
       }
     }
     ```
-* **Error Response: Body validation errors**
-  * **Status Code:** 400
-  * **Headers:**
-    * `Content-Type: application/json`
-  * **Body:**
+- **Error Response: Body validation errors**
+  - **Status Code:** 400
+  - **Headers:**
+    - `Content-Type: application/json`
+  - **Body:**
     ```json
     {
       "message": "Bad Request",
       "errors": {
         "email": "Invalid email",
         "username": "Username is required",
-        "firstName": "First Name is required",
-        "lastName": "Last Name is required"
+        "first_name": "First Name is required",
+        "last_name": "Last Name is required"
       }
     }
     ```
 
-## PIN ROUTES
+## Pin Routes
 
 ### Create a Pin
 
 Creates a new pin and returns the created pin's information.
 
-* **Request:**
-  * **Method:** POST
-  * **URL:** `/api/pins`
-  * **Headers:**
-    * `Content-Type: application/json`
-  * **Body:**
+- **Request:**
+  - **Method:** POST
+  - **URL:** `/api/pins`
+  - **Headers:**
+    - `Content-Type: application/json`
+  - **Body:**
     ```json
     {
       "title": "My New Pin",
@@ -231,9 +231,9 @@ Creates a new pin and returns the created pin's information.
       "board_id": 1
     }
     ```
-* **Successful Response:**
-  * **Status Code:** 201
-  * **Body:**
+- **Successful Response:**
+  - **Status Code:** 201
+  - **Body:**
     ```json
     {
       "id": 1,
@@ -245,9 +245,9 @@ Creates a new pin and returns the created pin's information.
       "board_id": 1
     }
     ```
-* **Error Response:**
-  * **Status Code:** 400
-  * **Body:**
+- **Error Response:**
+  - **Status Code:** 400
+  - **Body:**
     ```json
     {
       "message": "Bad Request"
@@ -258,14 +258,14 @@ Creates a new pin and returns the created pin's information.
 
 Returns a list of all pins.
 
-* **Request:**
-  * **Method:** GET
-  * **URL:** `/api/pins`
-  * **Headers:**
-    * `Content-Type: application/json`
-* **Successful Response:**
-  * **Status Code:** 200
-  * **Body:**
+- **Request:**
+  - **Method:** GET
+  - **URL:** `/api/pins`
+  - **Headers:**
+    - `Content-Type: application/json`
+- **Successful Response:**
+  - **Status Code:** 200
+  - **Body:**
     ```json
     [
       {
@@ -276,7 +276,7 @@ Returns a list of all pins.
         "link": "link.com",
         "user_id": 1,
         "board_id": 1
-      },
+      }
     ]
     ```
 
@@ -284,14 +284,14 @@ Returns a list of all pins.
 
 Returns details of a specific pin by ID.
 
-* **Request:**
-  * **Method:** GET
-  * **URL:** `/api/pins/:id`
-  * **Headers:**
-    * `Content-Type: application/json`
-* **Successful Response:**
-  * **Status Code:** 200
-  * **Body:**
+- **Request:**
+  - **Method:** GET
+  - **URL:** `/api/pins/:id`
+  - **Headers:**
+    - `Content-Type: application/json`
+- **Successful Response:**
+  - **Status Code:** 200
+  - **Body:**
     ```json
     {
       "id": 1,
@@ -303,9 +303,9 @@ Returns details of a specific pin by ID.
       "board_id": 1
     }
     ```
-* **Error Response:**
-  * **Status Code:** 404
-  * **Body:**
+- **Error Response:**
+  - **Status Code:** 404
+  - **Body:**
     ```json
     {
       "message": "Pin not found"
@@ -316,23 +316,23 @@ Returns details of a specific pin by ID.
 
 Updates a pin's information and returns the updated pin.
 
-* **Request:**
-  * **Method:** PUT
-  * **URL:** `/api/pins/:id`
-  * **Headers:**
-    * `Content-Type: application/json`
-  * **Body:**
+- **Request:**
+  - **Method:** PUT
+  - **URL:** `/api/pins/:id`
+  - **Headers:**
+    - `Content-Type: application/json`
+  - **Body:**
     ```json
     {
       "title": "Updated Pin Title",
       "content_url": "http://example.com/image.jpg",
-      "description": "Updated description"
+      "description": "Updated description",
       "link": "link.com"
     }
     ```
-* **Successful Response:**
-  * **Status Code:** 200
-  * **Body:**
+- **Successful Response:**
+  - **Status Code:** 200
+  - **Body:**
     ```json
     {
       "id": 1,
@@ -344,9 +344,9 @@ Updates a pin's information and returns the updated pin.
       "board_id": 1
     }
     ```
-* **Error Response:**
-  * **Status Code:** 400
-  * **Body:**
+- **Error Response:**
+  - **Status Code:** 400
+  - **Body:**
     ```json
     {
       "message": "Bad Request"
@@ -357,38 +357,37 @@ Updates a pin's information and returns the updated pin.
 
 Deletes a pin by ID.
 
-* **Request:**
-  * **Method:** DELETE
-  * **URL:** `/api/pins/:id`
-  * **Headers:**
-    * `Content-Type: application/json`
-* **Successful Response:**
-  * **Status Code:** 204
-  * **Body:** none
-* **Error Response:**
-  * **Status Code:** 404
-  * **Body:**
+- **Request:**
+  - **Method:** DELETE
+  - **URL:** `/api/pins/:id`
+  - **Headers:**
+    - `Content-Type: application/json`
+- **Successful Response:**
+  - **Status Code:** 204
+  - **Body:** none
+- **Error Response:**
+  - **Status Code:** 404
+  - **Body:**
     ```json
     {
       "message": "Pin not found"
     }
     ```
 
-
-## BOARD ROUTES
+## Board Routes
 
 ### Get All Boards
 
 Returns a list of all boards.
 
-* **Request:**
-  * **Method:** GET
-  * **URL:** `/api/boards`
-  * **Headers:**
-    * `Content-Type: application/json`
-* **Successful Response:**
-  * **Status Code:** 200
-  * **Body:**
+- **Request:**
+  - **Method:** GET
+  - **URL:** `/api/boards`
+  - **Headers:**
+    - `Content-Type: application/json`
+- **Successful Response:**
+  - **Status Code:** 200
+  - **Body:**
     ```json
     [
       {
@@ -396,7 +395,7 @@ Returns a list of all boards.
         "name": "My Board",
         "description": "Description of my board",
         "user_id": 1
-      },
+      }
     ]
     ```
 
@@ -404,14 +403,14 @@ Returns a list of all boards.
 
 Returns details of a specific board by ID.
 
-* **Request:**
-  * **Method:** GET
-  * **URL:** `/api/boards/:id`
-  * **Headers:**
-    * `Content-Type: application/json`
-* **Successful Response:**
-  * **Status Code:** 200
-  * **Body:**
+- **Request:**
+  - **Method:** GET
+  - **URL:** `/api/boards/:id`
+  - **Headers:**
+    - `Content-Type: application/json`
+- **Successful Response:**
+  - **Status Code:** 200
+  - **Body:**
     ```json
     {
       "id": 1,
@@ -420,9 +419,9 @@ Returns details of a specific board by ID.
       "user_id": 1
     }
     ```
-* **Error Response:**
-  * **Status Code:** 404
-  * **Body:**
+- **Error Response:**
+  - **Status Code:** 404
+  - **Body:**
     ```json
     {
       "message": "Board not found"
@@ -433,12 +432,12 @@ Returns details of a specific board by ID.
 
 Creates a new board and returns the created board's information.
 
-* **Request:**
-  * **Method:** POST
-  * **URL:** `/api/boards`
-  * **Headers:**
-    * `Content-Type: application/json`
-  * **Body:**
+- **Request:**
+  - **Method:** POST
+  - **URL:** `/api/boards`
+  - **Headers:**
+    - `Content-Type: application/json`
+  - **Body:**
     ```json
     {
       "name": "New Board",
@@ -446,9 +445,9 @@ Creates a new board and returns the created board's information.
       "user_id": 1
     }
     ```
-* **Successful Response:**
-  * **Status Code:** 201
-  * **Body:**
+- **Successful Response:**
+  - **Status Code:** 201
+  - **Body:**
     ```json
     {
       "id": 2,
@@ -457,9 +456,9 @@ Creates a new board and returns the created board's information.
       "user_id": 1
     }
     ```
-* **Error Response:**
-  * **Status Code:** 400
-  * **Body:**
+- **Error Response:**
+  - **Status Code:** 400
+  - **Body:**
     ```json
     {
       "message": "Bad Request"
@@ -470,21 +469,21 @@ Creates a new board and returns the created board's information.
 
 Updates a board's information and returns the updated board.
 
-* **Request:**
-  * **Method:** PUT
-  * **URL:** `/api/boards/:id`
-  * **Headers:**
-    * `Content-Type: application/json`
-  * **Body:**
+- **Request:**
+  - **Method:** PUT
+  - **URL:** `/api/boards/:id`
+  - **Headers:**
+    - `Content-Type: application/json`
+  - **Body:**
     ```json
     {
       "name": "Updated Board Name",
       "description": "Updated description"
     }
     ```
-* **Successful Response:**
-  * **Status Code:** 200
-  * **Body:**
+- **Successful Response:**
+  - **Status Code:** 200
+  - **Body:**
     ```json
     {
       "id": 1,
@@ -493,9 +492,9 @@ Updates a board's information and returns the updated board.
       "user_id": 1
     }
     ```
-* **Error Response:**
-  * **Status Code:** 400
-  * **Body:**
+- **Error Response:**
+  - **Status Code:** 400
+  - **Body:**
     ```json
     {
       "message": "Bad Request"
@@ -506,39 +505,40 @@ Updates a board's information and returns the updated board.
 
 Deletes a board by ID.
 
-* **Request:**
-  * **Method:** DELETE
-  * **URL:** `/api/boards/:id`
-  * **Headers:**
-    * `Content-Type: application/json`
-* **Successful Response:**
-  * **Status Code:** 204
-  * **Body:** none
-* **Error Response:**
-  * **Status Code:** 404
-  * **Body:**
+- **Request:**
+  - **Method:** DELETE
+  - **URL:** `/api/boards/:id`
+  - **Headers:**
+    - `Content-Type: application/json`
+- **Successful Response:**
+  - **Status Code:** 204
+  - **Body:** none
+- **Error Response:**
+  - **Status Code:** 404
+  - **Body:**
     ```json
     {
       "message": "Board not found"
     }
     ```
-## LIKE ROUTES
+
+## Like Routes
 
 ### Like a Pin
 
 Likes a pin.
 
-* **Request:**
-  * **Method:** POST
-  * **URL:** `/api/pins/:pin_id/like`
-  * **Headers:**
-    * `Content-Type: application/json`
-* **Successful Response:**
-  * **Status Code:** 201
-  * **Body:** none
-* **Error Response:**
-  * **Status Code:** 404
-  * **Body:**
+- **Request:**
+  - **Method:** POST
+  - **URL:** `/api/pins/:pin_id/like`
+  - **Headers:**
+    - `Content-Type: application/json`
+- **Successful Response:**
+  - **Status Code:** 201
+  - **Body:** none
+- **Error Response:**
+  - **Status Code:** 404
+  - **Body:**
     ```json
     {
       "message": "Pin not found"
@@ -549,46 +549,46 @@ Likes a pin.
 
 Unlikes a pin.
 
-* **Request:**
-  * **Method:** DELETE
-  * **URL:** `/api/pins/:pin_id/unlike`
-  * **Headers:**
-    * `Content-Type: application/json`
-* **Successful Response:**
-  * **Status Code:** 204
-  * **Body:** none
-* **Error Response:**
-  * **Status Code:** 404
-  * **Body:**
+- **Request:**
+  - **Method:** DELETE
+  - **URL:** `/api/pins/:pin_id/unlike`
+  - **Headers:**
+    - `Content-Type: application/json`
+- **Successful Response:**
+  - **Status Code:** 204
+  - **Body:** none
+- **Error Response:**
+  - **Status Code:** 404
+  - **Body:**
     ```json
     {
       "message": "Pin not found"
     }
     ```
 
-## COMMENT ROUTES
+## Comment Routes
 
 ### Create a Comment
 
 Adds a comment to a pin.
 
-* **Request:**
-  * **Method:** POST
-  * **URL:** `/api/pins/:pin_id/comments`
-  * **Headers:**
-    * `Content-Type: application/json`
-  * **Body:**
+- **Request:**
+  - **Method:** POST
+  - **URL:** `/api/pins/:pin_id/comments`
+  - **Headers:**
+    - `Content-Type: application/json`
+  - **Body:**
     ```json
     {
       "content": "My new comment"
     }
     ```
-* **Successful Response:**
-  * **Status Code:** 201
-  * **Body:** none
-* **Error Response:**
-  * **Status Code:** 404
-  * **Body:**
+- **Successful Response:**
+  - **Status Code:** 201
+  - **Body:** none
+- **Error Response:**
+  - **Status Code:** 404
+  - **Body:**
     ```json
     {
       "message": "Pin not found"
@@ -599,14 +599,14 @@ Adds a comment to a pin.
 
 Returns all comments of a pin.
 
-* **Request:**
-  * **Method:** GET
-  * **URL:** `/api/pins/:pin_id/comments`
-  * **Headers:**
-    * `Content-Type: application/json`
-* **Successful Response:**
-  * **Status Code:** 200
-  * **Body:**
+- **Request:**
+  - **Method:** GET
+  - **URL:** `/api/pins/:pin_id/comments`
+  - **Headers:**
+    - `Content-Type: application/json`
+- **Successful Response:**
+  - **Status Code:** 200
+  - **Body:**
     ```json
     [
       {
@@ -615,30 +615,22 @@ Returns all comments of a pin.
         "timestamp": "2024-05-28T12:00:00Z",
         "user_id": 1,
         "pin_id": 1
-      },
+      }
     ]
-    ```
-* **Error Response:**
-  * **Status Code:** 404
-  * **Body:**
-    ```json
-    {
-      "message": "Pin not found"
-    }
     ```
 
 ### Get a Comment by ID
 
 Returns a specific comment by its ID.
 
-* **Request:**
-  * **Method:** GET
-  * **URL:** `/api/comments/:comment_id`
-  * **Headers:**
-    * `Content-Type: application/json`
-* **Successful Response:**
-  * **Status Code:** 200
-  * **Body:**
+- **Request:**
+  - **Method:** GET
+  - **URL:** `/api/comments/:comment_id`
+  - **Headers:**
+    - `Content-Type: application/json`
+- **Successful Response:**
+  - **Status Code:** 200
+  - **Body:**
     ```json
     {
       "id": 1,
@@ -648,9 +640,9 @@ Returns a specific comment by its ID.
       "pin_id": 1
     }
     ```
-* **Error Response:**
-  * **Status Code:** 404
-  * **Body:**
+- **Error Response:**
+  - **Status Code:** 404
+  - **Body:**
     ```json
     {
       "message": "Comment not found"
@@ -661,23 +653,23 @@ Returns a specific comment by its ID.
 
 Updates an existing comment.
 
-* **Request:**
-  * **Method:** PUT
-  * **URL:** `/api/comments/:comment_id`
-  * **Headers:**
-    * `Content-Type: application/json`
-  * **Body:**
+- **Request:**
+  - **Method:** PUT
+  - **URL:** `/api/comments/:comment_id`
+  - **Headers:**
+    - `Content-Type: application/json`
+  - **Body:**
     ```json
     {
       "content": "Updated comment"
     }
     ```
-* **Successful Response:**
-  * **Status Code:** 200
-  * **Body:** none
-* **Error Response:**
-  * **Status Code:** 404
-  * **Body:**
+- **Successful Response:**
+  - **Status Code:** 200
+  - **Body:** none
+- **Error Response:**
+  - **Status Code:** 404
+  - **Body:**
     ```json
     {
       "message": "Comment not found"
@@ -688,17 +680,17 @@ Updates an existing comment.
 
 Deletes an existing comment.
 
-* **Request:**
-  * **Method:** DELETE
-  * **URL:** `/api/comments/:comment_id`
-  * **Headers:**
-    * `Content-Type: application/json`
-* **Successful Response:**
-  * **Status Code:** 200
-  * **Body:** none
-* **Error Response:**
-  * **Status Code:** 404
-  * **Body:**
+- **Request:**
+  - **Method:** DELETE
+  - **URL:** `/api/comments/:comment_id`
+  - **Headers:**
+    - `Content-Type: application/json`
+- **Successful Response:**
+  - **Status Code:** 200
+  - **Body:** none
+- **Error Response:**
+  - **Status Code:** 404
+  - **Body:**
     ```json
     {
       "message": "Comment not found"
